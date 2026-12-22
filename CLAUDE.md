@@ -11,6 +11,8 @@ I must be able to explain every line in an interview.
 - The current phase is the latest heading in docs/learning-log.md.
 - Work only on the current phase's tasks unless I say otherwise.
 - When I finish a task, tick its checkbox in docs/build-plan.md.
+- Follow docs/design-system.md for all UI work. Use the CSS variables in
+  apps/web/src/styles/tokens.css; never hard-code colors, fonts or spacing.
 
 ## Stack
 - Frontend: React + Vite + TypeScript (apps/web)
