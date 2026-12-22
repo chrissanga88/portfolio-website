@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# AWS CDK
+cdk.out/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code personal settings (settings.json stays committed)
+.claude/settings.local.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+.vscode/
+.cursor/
+
+# Private learning notes (processed into my Brain vault)
+docs/learning-log.md
+docs/journal.md
