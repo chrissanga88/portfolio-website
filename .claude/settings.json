@@ -1,15 +1,36 @@
 {
-    "hooks": {
-      "SessionStart": [
-        {
-          "matcher": "startup",
-          "hooks": [
-            {
-              "type": "command",
-              "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/brain-reminder.mjs\""
-            }
-          ]
-        }
-      ]
-    }
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(cdk deploy)",
+      "Bash(cdk deploy *)",
+      "Bash(npx cdk deploy)",
+      "Bash(npx cdk deploy *)",
+      "Bash(cdk destroy *)",
+      "Bash(npx cdk destroy *)",
+      "Bash(aws *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(rm -rf *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/brain-reminder.mjs\""
+          }
+        ]
+      }
+    ]
   }
+}

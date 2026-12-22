@@ -13,6 +13,10 @@ I must be able to explain every line in an interview.
 - When I finish a task, tick its checkbox in docs/build-plan.md.
 - Follow docs/design-system.md for all UI work. Use the CSS variables in
   apps/web/src/styles/tokens.css; never hard-code colors, fonts or spacing.
+- docs/reminders.md lists my to-dos by when they're due (a session, a phase,
+  launch). At the start of each session, list any unticked items due now or
+  before the next session, once. Tick an item when I say it's done, and add
+  new items when I ask you to remember something.
 
 ## Stack
 - Frontend: React + Vite + TypeScript (apps/web)
