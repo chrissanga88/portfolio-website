@@ -28,5 +28,6 @@ npm-debug.log*
 .cursor/
 
 # Private learning notes (processed into my Brain vault)
+docs/build-plan.md
 docs/learning-log.md
 docs/journal.md

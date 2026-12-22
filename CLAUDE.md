@@ -5,6 +5,13 @@ I'm building this site to learn and to show employers full-stack,
 cloud/DevOps and AI engineering skills. Learning matters more than speed.
 I must be able to explain every line in an interview.
 
+## The plan
+- docs/build-plan.md holds the phases, weekly tasks and feature specs.
+  Read it at the start of each session.
+- The current phase is the latest heading in docs/learning-log.md.
+- Work only on the current phase's tasks unless I say otherwise.
+- When I finish a task, tick its checkbox in docs/build-plan.md.
+
 ## Stack
 - Frontend: React + Vite + TypeScript (apps/web)
 - API: Node.js + TypeScript in Docker, deployed as Lambda container images (apps/api)
