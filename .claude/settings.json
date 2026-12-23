@@ -10,14 +10,19 @@
       "Bash(npx cdk deploy *)",
       "Bash(cdk destroy *)",
       "Bash(npx cdk destroy *)",
-      "Bash(aws *)"
+      "Bash(aws *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *)",
+      "Bash(gh repo edit *)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
-      "Bash(rm -rf *)"
+      "Bash(rm -rf *)",
+      "Bash(gh repo delete *)"
     ]
   },
   "hooks": {
