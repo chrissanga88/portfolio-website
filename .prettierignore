@@ -1,0 +1,3 @@
+# Written by hand; Prettier would rewrap tables and lists
+*.md
+.claude/
