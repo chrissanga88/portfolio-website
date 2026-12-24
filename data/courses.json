@@ -1,0 +1,32 @@
+[
+  {
+    "id": "claude-code",
+    "name": "AI Coder: Complete Claude Code & Coding Agents Course",
+    "provider": "Udemy",
+    "hours": 16
+  },
+  {
+    "id": "ai-engineer-core",
+    "name": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
+    "provider": "Udemy",
+    "hours": 33
+  },
+  {
+    "id": "ai-engineer-agentic",
+    "name": "AI Engineer Agentic Track: The Complete Agent & MCP Course",
+    "provider": "Udemy",
+    "hours": 21
+  },
+  {
+    "id": "docker-kubernetes",
+    "name": "Docker & Kubernetes: The Practical Guide",
+    "provider": "Udemy",
+    "hours": 24
+  },
+  {
+    "id": "git-github",
+    "name": "The Git & GitHub Bootcamp",
+    "provider": "Udemy",
+    "hours": 17
+  }
+]

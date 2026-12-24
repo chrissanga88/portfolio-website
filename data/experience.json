@@ -1,0 +1,107 @@
+[
+  {
+    "id": "rei",
+    "company": "REI Co-op",
+    "title": "Sales Specialist",
+    "employmentType": "part-time",
+    "startDate": "2025-04",
+    "endDate": "2026-03",
+    "featured": true,
+    "highlights": [
+      "Ranked in the top 5 of 80+ store employees for new member acquisition, membership conversion rate and REI credit card conversion, outperforming most full-time staff while working part-time.",
+      "Sustained a membership conversion rate above 50% every quarter by learning each customer's needs and explaining the value of membership and the REI credit card at checkout.",
+      "Advised customers on outdoor gear, memberships and special ticket sales, building the kind of trust that turns first visits into repeat business.",
+      "Supported store operations, including receiving and processing pick-up orders, maintaining visual merchandising standards and following loss prevention and safety procedures."
+    ]
+  },
+  {
+    "id": "watering-hope",
+    "company": "Watering Hope",
+    "title": "Software Development Team Lead Intern",
+    "employmentType": "internship",
+    "startDate": "2024-07",
+    "endDate": "2024-09",
+    "featured": true,
+    "highlights": [
+      "Led a team of seven interns to design, develop, test, and successfully deploy a custom website for Watering Hope.",
+      "Coordinated the entire project lifecycle, from UI/UX design using Figma and Canva to coding in HTML, CSS, and JavaScript. Utilized Git and GitHub for version control and Heroku for hosting, automated SSL management, and domain forwarding.",
+      "Delegated weekly assignments aligned with team members' strengths and availability, ensuring alignment with project milestones to meet a strict deadline. Acted as a resource to help interns overcome technical challenges and enhance their skills.",
+      "Collaborated closely with Watering Hope's leadership to meet all content and functionality requirements, personally contributing to all aspects of design, coding, and deployment.",
+      "Launched the website successfully with positive feedback on the user experience and brand representation.",
+      "Strengthened expertise in web development, project management, and leadership. Demonstrated adaptability in identifying and developing interns' strengths through individualized support and guidance, creating a valuable learning experience for each team member."
+    ]
+  },
+  {
+    "id": "marsh-mclennan-agency",
+    "company": "Marsh & McLennan Agency",
+    "title": "Client Executive",
+    "startDate": "2017-10",
+    "endDate": "2022-06",
+    "featured": true,
+    "highlights": [
+      "Grew and managed a book of business in excess of $2 million of insurance premium.",
+      "Responsible for new business sales and ongoing retention of high-net-worth personal insurance accounts.",
+      "Acted as a relationship-based advisor and client consultant to assess risk and provide innovative solutions for complex risk-related problems.",
+      "Served as a leader and technical resource to a team of eight service and administrative employees."
+    ]
+  },
+  {
+    "id": "hartford-sales-agent",
+    "company": "The Hartford Insurance Company",
+    "title": "Property & Casualty Sales Agent",
+    "startDate": "2013-08",
+    "endDate": "2017-09",
+    "featured": true,
+    "highlights": [
+      "Averaged 20-30 customer contacts per day as a licensed agent in 46 states to offer personal insurance products.",
+      "Discussed policy coverage to fit clients' unique needs and legal requirements. Underwrote risk exposures to accept only favorable business and ensure accurate policy premiums.",
+      "Cross-sold and upsold additional products and endorsements."
+    ]
+  },
+  {
+    "id": "hartford-operations-specialist",
+    "company": "The Hartford Insurance Company",
+    "title": "Consumer Markets Operations Specialist",
+    "startDate": "2011-06",
+    "endDate": "2013-08",
+    "featured": false,
+    "highlights": [
+      "Worked with clients to make changes and rate adjustments to existing insurance policies.",
+      "Discussed coverage and available policy credits to ensure retention during renewal periods.",
+      "Processed bills, discussed future payments, explained premium changes due to endorsements."
+    ],
+    "awards": [
+      "2012 Excellence Award Recipient for top 5% performance company-wide",
+      "Achievement Circle Winner for top 10% performance (July - Dec. 2012 & Jan. - June 2013)",
+      "Elite Club Recognition for monthly top 5% (Sept. & Nov. of 2012)",
+      "Selected as a top-quality contributor for 2011"
+    ]
+  },
+  {
+    "id": "tyler-insurance-agency",
+    "company": "Tyler Insurance Agency",
+    "title": "Special Projects Administrator",
+    "startDate": "2010-10",
+    "endDate": "2011-05",
+    "featured": false,
+    "highlights": [
+      "Responsible for transferring over 3,000 client accounts to a paperless structure.",
+      "Worked with policy underwriters to sort client information using Windows Agency Manager.",
+      "Provided quantitative information regarding project cost and expected time frame."
+    ]
+  },
+  {
+    "id": "fuel-tv",
+    "company": "Fox Sports - FUEL TV",
+    "title": "Marketing Intern",
+    "employmentType": "internship",
+    "startDate": "2010-01",
+    "endDate": "2010-05",
+    "featured": false,
+    "highlights": [
+      "Increased brand equity via viral marketing on social media platforms.",
+      "Worked with a senior marketing executive to spearhead FUEL TV's first annual College Games at Mammoth Mountain.",
+      "Corresponded with 50 college representatives to coordinate marketing events through FUEL TV's collegiate initiative."
+    ]
+  }
+]
