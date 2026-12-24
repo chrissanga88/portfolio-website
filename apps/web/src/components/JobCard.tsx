@@ -1,5 +1,6 @@
 import type { Experience } from '../content/schemas'
 import { formatDate } from '../content/formatDate'
+import Card from './Card'
 import styles from './JobCard.module.css'
 
 type JobCardProps = {
@@ -8,17 +9,14 @@ type JobCardProps = {
 }
 
 function JobCard({ job, headingLevel }: JobCardProps) {
-  const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const AwardsHeading = headingLevel === 2 ? 'h3' : 'h4'
 
   return (
-    <article className={styles.card}>
-      <div className={styles.header}>
-        <Heading className="h3">{job.title}</Heading>
-        <p className={`label ${styles.dates}`}>
-          {formatDate(job.startDate)} – {formatDate(job.endDate)}
-        </p>
-      </div>
+    <Card
+      title={job.title}
+      date={`${formatDate(job.startDate)} – ${formatDate(job.endDate)}`}
+      headingLevel={headingLevel}
+    >
       <p>{job.company}</p>
       <ul className={styles.list}>
         {job.highlights.map((highlight) => (
@@ -32,14 +30,12 @@ function JobCard({ job, headingLevel }: JobCardProps) {
           </AwardsHeading>
           <ul className={styles.list}>
             {job.awards.map((award) => (
-              <li key={award}>
-                <p>{award}</p>
-              </li>
+              <li key={award}>{award}</li>
             ))}
           </ul>
         </>
       )}
-    </article>
+    </Card>
   )
 }
 
