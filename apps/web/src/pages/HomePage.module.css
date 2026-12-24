@@ -1,0 +1,26 @@
+.intro {
+  max-width: 680px;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.section {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* The one terracotta button on this page. */
+.button {
+  justify-self: start;
+  padding: var(--space-2) var(--space-6);
+  background: var(--terracotta);
+  color: var(--on-terracotta);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: filter 150ms;
+}
+
+.button:hover {
+  filter: brightness(0.92);
+}
