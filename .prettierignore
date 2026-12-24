@@ -1,3 +1,6 @@
 # Written by hand; Prettier would rewrap tables and lists
 *.md
 .claude/
+
+# Generated from the design system; replaced whole when it changes
+apps/web/src/styles/tokens.css

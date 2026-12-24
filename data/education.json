@@ -1,0 +1,36 @@
+[
+  {
+    "id": "grossmont-computer-programming",
+    "school": "Grossmont College",
+    "degree": "A.A.",
+    "field": "Computer Science Information Systems",
+    "concentration": "Computer Programming",
+    "year": 2024,
+    "status": "awarded"
+  },
+  {
+    "id": "mesa-applied-math",
+    "school": "San Diego Mesa College",
+    "degree": "A.A.",
+    "field": "Applied Math",
+    "year": 2017,
+    "status": "credits-completed"
+  },
+  {
+    "id": "mesa-spanish",
+    "school": "San Diego Mesa College",
+    "degree": "A.A.",
+    "field": "Spanish",
+    "year": 2015,
+    "status": "credits-completed"
+  },
+  {
+    "id": "usc-business",
+    "school": "University of Southern California",
+    "degree": "B.S.",
+    "field": "Business Administration",
+    "concentration": "Entrepreneurship & Marketing",
+    "year": 2010,
+    "status": "awarded"
+  }
+]

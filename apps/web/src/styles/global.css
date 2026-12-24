@@ -1,0 +1,50 @@
+/* Site-wide base styles. Values come from tokens.css, which loads first. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Tells the browser which theme its own parts (scrollbars, inputs) should use. */
+:root {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--lagoon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The design system says labels are always uppercase; tokens.css leaves it out. */
+.label {
+  text-transform: uppercase;
+}

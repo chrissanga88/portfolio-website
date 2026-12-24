@@ -1,0 +1,20 @@
+[
+  {
+    "id": "aws-developer-associate",
+    "name": "AWS Certified Developer - Associate",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-09"
+  },
+  {
+    "id": "aws-solutions-architect-associate",
+    "name": "AWS Certified Solutions Architect - Associate",
+    "issuer": "Amazon Web Services",
+    "earned": "2025-03"
+  },
+  {
+    "id": "cpcu",
+    "name": "Chartered Property Casualty Underwriter (CPCU)",
+    "issuer": "The Institutes",
+    "earned": "2021"
+  }
+]

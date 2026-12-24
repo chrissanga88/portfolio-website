@@ -1,0 +1,16 @@
+/* Spacing shared by the resume pages. */
+.section {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-6);
+}
+
+.section + .section {
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .section + .section {
+    margin-top: var(--space-24);
+  }
+}

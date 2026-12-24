@@ -1,0 +1,52 @@
+/* Phone styles first; wider screens add to them below. */
+.page {
+  max-width: 1120px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* NavLink sets aria-current on the link for the page you're on. */
+.nav a[aria-current='page'] {
+  color: var(--terracotta);
+  text-decoration-thickness: 2px;
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-12) 0;
+}
+
+.footer {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 0 var(--space-6);
+  }
+
+  .main {
+    padding: var(--space-24) 0;
+  }
+}
