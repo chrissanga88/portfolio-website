@@ -18,7 +18,9 @@
       "Bash(gh pr create *)",
       "Bash(gh pr merge *)",
       "Bash(gh api *)",
-      "Bash(gh repo edit *)"
+      "Bash(gh repo edit *)",
+      "mcp__plugin_aws-core_aws-mcp__aws___run_script",
+      "mcp__plugin_aws-core_aws-mcp__aws___get_presigned_url"
     ],
     "deny": [
       "Read(./.env)",
