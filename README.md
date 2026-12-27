@@ -67,4 +67,17 @@ I build with Claude Code as a tutor, not an autopilot. [CLAUDE.md](CLAUDE.md) se
 
 ## Running locally
 
-Setup instructions will be added once the web app is scaffolded.
+You need Node.js 24 (see `.nvmrc`). From the repo root:
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site with live updates |
+| `npm test` | Runs the tests, including checks on the content in `/data` |
+| `npm run lint` | Looks for likely mistakes with ESLint |
+| `npm run build` | Type-checks, then builds the site into `apps/web/dist` |
+| `npm run format` | Formats the code with Prettier |
