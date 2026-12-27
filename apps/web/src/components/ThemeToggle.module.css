@@ -1,0 +1,47 @@
+/* The capsule: two equal halves, sun on the left and moon on the right. */
+.track {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--space-6));
+  height: calc(var(--space-6) + var(--space-2));
+  /* 1px less than the token, to leave room for the border */
+  padding: calc(var(--space-1) - 1px);
+  place-items: center;
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+/* The round slider that sits behind the active icon. */
+.thumb {
+  position: absolute;
+  top: calc(var(--space-1) - 1px);
+  left: calc(var(--space-1) - 1px);
+  width: var(--space-6);
+  height: var(--space-6);
+  background: var(--ink);
+  border-radius: 50%;
+  transition: transform 200ms;
+}
+
+.track svg {
+  position: relative;
+}
+
+/* aria-checked is true in dark mode, so the slider follows it. */
+.track[aria-checked='true'] .thumb {
+  transform: translateX(100%);
+}
+
+.track[aria-checked='false'] svg:first-of-type,
+.track[aria-checked='true'] svg:last-of-type {
+  color: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}

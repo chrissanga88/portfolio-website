@@ -63,3 +63,4 @@ Warm explorer, clean engineer. The site should feel like a well-kept travel jour
 ## Iconography
 
 - No icon set has been chosen yet. When one is needed, use a single outline set at one stroke width and size it to the text it sits beside. Icons never replace a label on their own.
+- Exception: the theme switch shows only a sun and a moon, because both are widely understood. It still has a text label for screen readers.

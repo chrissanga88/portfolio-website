@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router'
 import styles from './Layout.module.css'
+import ThemeToggle from './ThemeToggle'
 
 function Layout() {
   return (
@@ -8,6 +9,7 @@ function Layout() {
         <Link to="/" className="h3">
           Chris Sanga
         </Link>
+        <ThemeToggle />
         <nav aria-label="Main" className={styles.nav}>
           <NavLink to="/experience">Experience</NavLink>
           <NavLink to="/education">Education</NavLink>
