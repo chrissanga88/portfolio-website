@@ -13,9 +13,13 @@
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--space-2) var(--space-6);
+}
+
+/* Pushes the name left and everything after it to the right. */
+.header > :first-child {
+  margin-right: auto;
 }
 
 .nav {
