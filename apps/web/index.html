@@ -9,6 +9,16 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap"
     />
+    <script>
+      // Set the theme before the first paint. Keep in step with src/theme/theme.ts
+      const saved = localStorage.getItem('theme')
+      const systemIsDark = matchMedia('(prefers-color-scheme: dark)').matches
+      const isDark = saved === 'dark' || (saved !== 'light' && systemIsDark)
+      document.documentElement.setAttribute(
+        'data-theme',
+        isDark ? 'dark' : 'light',
+      )
+    </script>
     <title>Chris Sanga</title>
   </head>
   <body class="body">
