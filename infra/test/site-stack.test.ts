@@ -16,3 +16,25 @@ test('site bucket blocks all public access', () => {
     },
   })
 })
+
+test('site destribution returns index.html for unknown paths', () => {
+  const app = new App()
+  const stack = new SiteStack(app, 'SiteStack')
+  const template = Template.fromStack(stack)
+  template.hasResourceProperties('AWS::CloudFront::Distribution', {
+    DistributionConfig: {
+      CustomErrorResponses: [
+        {
+          ErrorCode: 403,
+          ResponsePagePath: '/index.html',
+          ResponseCode: 200,
+        },
+        {
+          ErrorCode: 404,
+          ResponsePagePath: '/index.html',
+          ResponseCode: 200,
+        },
+      ],
+    },
+  })
+})
