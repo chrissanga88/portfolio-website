@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "infra"
   ],
   "engines": {
     "node": "24.x"
@@ -12,7 +13,7 @@
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "lint": "npm run lint -w apps/web",
-    "test": "npm run test -w apps/web",
+    "test": "npm run test -w apps/web -w infra",
     "format": "prettier . --write",
     "format:check": "prettier . --check"
   },
