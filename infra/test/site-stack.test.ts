@@ -17,7 +17,7 @@ test('site bucket blocks all public access', () => {
   })
 })
 
-test('site destribution returns index.html for unknown paths', () => {
+test('site distribution returns index.html for unknown paths', () => {
   const app = new App()
   const stack = new SiteStack(app, 'SiteStack')
   const template = Template.fromStack(stack)

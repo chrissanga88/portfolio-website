@@ -1,8 +1,22 @@
 import { Stack, type StackProps, RemovalPolicy } from 'aws-cdk-lib'
 import type { Construct } from 'constructs'
+import {
+  Certificate,
+  CertificateValidation,
+} from 'aws-cdk-lib/aws-certificatemanager'
 import { Distribution, ViewerProtocolPolicy } from 'aws-cdk-lib/aws-cloudfront'
 import { S3BucketOrigin } from 'aws-cdk-lib/aws-cloudfront-origins'
+import {
+  AaaaRecord,
+  ARecord,
+  HostedZone,
+  RecordTarget,
+} from 'aws-cdk-lib/aws-route53'
+import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets'
 import { Bucket, BlockPublicAccess, BucketEncryption } from 'aws-cdk-lib/aws-s3'
+
+const domainName = 'nomadicnode.net'
+const wwwDomainName = `www.${domainName}`
 
 export class SiteStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
@@ -16,7 +30,21 @@ export class SiteStack extends Stack {
       autoDeleteObjects: true,
     })
 
-    new Distribution(this, 'SiteDistribution', {
+    // Route 53 created this zone with the domain, so we refer to it, not create it.
+    const zone = HostedZone.fromHostedZoneAttributes(this, 'Zone', {
+      hostedZoneId: 'Z02737624RK4JY4DS9PH',
+      zoneName: domainName,
+    })
+
+    const certificate = new Certificate(this, 'SiteCertificate', {
+      domainName,
+      subjectAlternativeNames: [wwwDomainName],
+      validation: CertificateValidation.fromDns(zone),
+    })
+
+    const distribution = new Distribution(this, 'SiteDistribution', {
+      domainNames: [domainName, wwwDomainName],
+      certificate,
       defaultRootObject: 'index.html',
       defaultBehavior: {
         origin: S3BucketOrigin.withOriginAccessControl(siteBucket),
@@ -30,5 +58,11 @@ export class SiteStack extends Stack {
         responsePagePath: '/index.html',
       })),
     })
+
+    const target = RecordTarget.fromAlias(new CloudFrontTarget(distribution))
+    new ARecord(this, 'SiteARecord', { zone, target })
+    new AaaaRecord(this, 'SiteAaaaRecord', { zone, target })
+    new ARecord(this, 'WwwARecord', { zone, target, recordName: 'www' })
+    new AaaaRecord(this, 'WwwAaaaRecord', { zone, target, recordName: 'www' })
   }
 }
