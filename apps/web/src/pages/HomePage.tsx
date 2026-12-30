@@ -7,7 +7,8 @@ function HomePage() {
       <h1 className="display">Chris Sanga</h1>
       <p>
         I build full-stack and cloud software, with a focus on AI and
-        automation. This site is one of my projects: I built and deployed it myself on AWS. 
+        automation. This site is one of my projects: I built and deployed it
+        myself on AWS.
       </p>
       <Link to="/experience" className={styles.button}>
         See my experience
