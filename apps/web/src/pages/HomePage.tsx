@@ -7,7 +7,7 @@ function HomePage() {
       <h1 className="display">Chris Sanga</h1>
       <p>
         I build full-stack and cloud software, with a focus on AI and
-        automation.
+        automation. This is a test.
       </p>
       <Link to="/experience" className={styles.button}>
         See my experience
