@@ -114,3 +114,7 @@ npm run dev
 | `npm run format` | Formats the code with Prettier |
 | `npm run typecheck -w infra` | Type-checks the CDK code |
 | `npm run diff -w infra` | Compares the CDK code with what's deployed (needs AWS access) |
+
+## License
+
+The code is available under the [MIT License](LICENSE). My personal content, including everything in `data/`, isn't covered by it; please don't reuse it.
