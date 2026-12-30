@@ -1,6 +1,7 @@
 {
   "app": "node bin/infra.ts",
   "context": {
+    "@aws-cdk/core:defaultCrossStackReferences": "weak",
     "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": true,
     "@aws-cdk/core:newStyleStackSynthesis": true,
     "@aws-cdk/core:stackRelativeExports": true,

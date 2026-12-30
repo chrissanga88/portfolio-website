@@ -19,10 +19,13 @@ const domainName = 'nomadicnode.net'
 const wwwDomainName = `www.${domainName}`
 
 export class SiteStack extends Stack {
+  readonly siteBucket: Bucket
+  readonly distribution: Distribution
+
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props)
 
-    const siteBucket = new Bucket(this, 'SiteBucket', {
+    this.siteBucket = new Bucket(this, 'SiteBucket', {
       blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
       encryption: BucketEncryption.S3_MANAGED,
       enforceSSL: true,
@@ -42,12 +45,12 @@ export class SiteStack extends Stack {
       validation: CertificateValidation.fromDns(zone),
     })
 
-    const distribution = new Distribution(this, 'SiteDistribution', {
+    this.distribution = new Distribution(this, 'SiteDistribution', {
       domainNames: [domainName, wwwDomainName],
       certificate,
       defaultRootObject: 'index.html',
       defaultBehavior: {
-        origin: S3BucketOrigin.withOriginAccessControl(siteBucket),
+        origin: S3BucketOrigin.withOriginAccessControl(this.siteBucket),
         viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
       },
       // React Router handles paths like /experience, but S3 has no such file.
@@ -59,7 +62,9 @@ export class SiteStack extends Stack {
       })),
     })
 
-    const target = RecordTarget.fromAlias(new CloudFrontTarget(distribution))
+    const target = RecordTarget.fromAlias(
+      new CloudFrontTarget(this.distribution),
+    )
     new ARecord(this, 'SiteARecord', { zone, target })
     new AaaaRecord(this, 'SiteAaaaRecord', { zone, target })
     new ARecord(this, 'WwwARecord', { zone, target, recordName: 'www' })
