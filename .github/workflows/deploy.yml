@@ -1,0 +1,48 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # lets this workflow ask GitHub for an OIDC token
+
+# One deploy at a time, and never stop one halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Pinned to exact commits because this job can change the AWS account.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      # Stops if a change would grant new access; deploy those by hand.
+      - name: Deploy infrastructure
+        working-directory: infra
+        run: npx cdk deploy SiteStack --require-approval broadening --outputs-file outputs.json
+
+      - name: Upload the site and refresh CloudFront
+        run: |
+          bucket=$(jq -er .SiteStack.BucketName infra/outputs.json)
+          distribution=$(jq -er .SiteStack.DistributionId infra/outputs.json)
+          # Upload index.html last, so it never points at files that aren't there yet.
+          aws s3 sync apps/web/dist "s3://$bucket" --exclude index.html
+          aws s3 cp apps/web/dist/index.html "s3://$bucket/index.html" --cache-control no-cache
+          aws cloudfront create-invalidation --distribution-id "$distribution" --paths '/*'

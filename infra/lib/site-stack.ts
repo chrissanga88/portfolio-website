@@ -1,4 +1,4 @@
-import { Stack, type StackProps, RemovalPolicy } from 'aws-cdk-lib'
+import { CfnOutput, Stack, type StackProps, RemovalPolicy } from 'aws-cdk-lib'
 import type { Construct } from 'constructs'
 import {
   Certificate,
@@ -69,5 +69,11 @@ export class SiteStack extends Stack {
     new AaaaRecord(this, 'SiteAaaaRecord', { zone, target })
     new ARecord(this, 'WwwARecord', { zone, target, recordName: 'www' })
     new AaaaRecord(this, 'WwwAaaaRecord', { zone, target, recordName: 'www' })
+
+    // The deploy workflow reads these to know where to upload the site.
+    new CfnOutput(this, 'BucketName', { value: this.siteBucket.bucketName })
+    new CfnOutput(this, 'DistributionId', {
+      value: this.distribution.distributionId,
+    })
   }
 }

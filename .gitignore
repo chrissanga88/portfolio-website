@@ -8,6 +8,7 @@ coverage/
 
 # AWS CDK
 cdk.out/
+infra/outputs.json
 *.tsbuildinfo
 
 # Environment and secrets
