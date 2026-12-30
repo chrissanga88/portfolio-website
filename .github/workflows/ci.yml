@@ -24,3 +24,29 @@ jobs:
       - run: npm run typecheck -w infra
       - run: npm test
       - run: npm run build
+
+  cdk-diff:
+    # GitHub gives pull requests from forks no OIDC token, so skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # lets this job ask GitHub for an OIDC token
+    steps:
+      # Pinned to exact commits because this job can read the AWS account.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DIFF_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      # The template method only reads; the default would need the deploy role.
+      - name: Show infrastructure changes
+        working-directory: infra
+        run: npx cdk diff --method=template
