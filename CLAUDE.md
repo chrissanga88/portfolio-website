@@ -58,6 +58,15 @@ Keep the log in the format the hook reads:
   to open a Claude chat and say "process P<n>".
 - When I say a phase was processed, update the first line.
 
+## Starting and finishing a phase
+- When I say a phase is finished, and its wrap-up is done, propose a session-by-session
+  checklist for the next phase, in the same style as Week 1 in docs/build-plan.md.
+  Include open questions and any privacy or security rules.
+- After I approve it, add it to docs/build-plan.md and start the new phase heading
+  in docs/learning-log.md.
+- At the start of a session, if the current phase has no checklist in
+  docs/build-plan.md, say so and offer to write one before any other work.
+
 ## Conventions
 - TypeScript strict mode everywhere
 - Small commits with Conventional Commit messages (feat:, fix:, chore:, docs:)
