@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { getTheme } from './theme'
+import { getTheme, saveTheme } from './theme'
 
 function setSystemTheme(theme: 'light' | 'dark') {
   vi.stubGlobal('matchMedia', () => ({
@@ -32,4 +32,25 @@ test('uses the system theme if saved theme is invalid', () => {
   localStorage.setItem('theme', 'purple')
   setSystemTheme('dark')
   expect(getTheme()).toBe('dark')
+})
+
+test('uses the system theme if storage is blocked', () => {
+  vi.stubGlobal('localStorage', {
+    getItem: () => {
+      throw new Error('Storage is blocked')
+    },
+    clear: () => {},
+  })
+  setSystemTheme('dark')
+  expect(getTheme()).toBe('dark')
+})
+
+test('does not crash if the theme cannot be saved', () => {
+  vi.stubGlobal('localStorage', {
+    setItem: () => {
+      throw new Error('Storage is blocked')
+    },
+    clear: () => {},
+  })
+  expect(() => saveTheme('dark')).not.toThrow()
 })

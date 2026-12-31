@@ -1,8 +1,13 @@
 export type Theme = 'light' | 'dark'
 
 export function getSavedTheme(): Theme | null {
-  const savedTheme = localStorage.getItem('theme')
-  return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null
+  try {
+    const savedTheme = localStorage.getItem('theme')
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null
+  } catch {
+    // Storage can be blocked; fall back to the system theme
+    return null
+  }
 }
 
 function getSystemTheme(): Theme {
@@ -16,5 +21,9 @@ export function getTheme(): Theme {
 }
 
 export function saveTheme(theme: Theme) {
-  localStorage.setItem('theme', theme)
+  try {
+    localStorage.setItem('theme', theme)
+  } catch (error) {
+    console.warn('Error saving theme:', error)
+  }
 }
