@@ -11,7 +11,12 @@
     />
     <script>
       // Set the theme before the first paint. Keep in step with src/theme/theme.ts
-      const saved = localStorage.getItem('theme')
+      let saved = null
+      try {
+        saved = localStorage.getItem('theme')
+      } catch (error) {
+        console.warn('Error getting theme:', error)
+      }
       const systemIsDark = matchMedia('(prefers-color-scheme: dark)').matches
       const isDark = saved === 'dark' || (saved !== 'light' && systemIsDark)
       document.documentElement.setAttribute(
