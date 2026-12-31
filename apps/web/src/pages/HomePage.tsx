@@ -39,7 +39,7 @@ function HomePage() {
         <h2 className="h2">What I'm working on now</h2>
         <p>
           I'm building this site from scratch with React and TypeScript. Next up
-          is deploying it to AWS.
+          is a travel map showing all the places I've been.
         </p>
       </section>
     </div>
